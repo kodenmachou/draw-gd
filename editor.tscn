@@ -1,0 +1,428 @@
+[gd_scene format=3 uid="uid://dtl64j4hecp0u"]
+
+[ext_resource type="Theme" uid="uid://d35wjgj5ax877" path="res://themes/general.tres" id="1_wksbx"]
+[ext_resource type="Script" uid="uid://bshf3ypguq8lr" path="res://scripts/editor.gd" id="2_wksbx"]
+[ext_resource type="Theme" uid="uid://pfe8o8shrrwd" path="res://themes/color_picker.tres" id="3_qd6k7"]
+[ext_resource type="Theme" uid="uid://dh7pct4dm7uha" path="res://themes/toolbar.tres" id="4_2qtvm"]
+[ext_resource type="Script" uid="uid://hnq4sc1prix5" path="res://scripts/save_manager.gd" id="5_lmvvn"]
+[ext_resource type="Script" uid="uid://bllonjnu1x88c" path="res://scripts/tool_manager.gd" id="6_hcdi5"]
+[ext_resource type="Texture2D" uid="uid://bnap2k3hom4kr" path="res://textures/tool_icons/pencil.png" id="7_rn3w2"]
+[ext_resource type="Script" uid="uid://dn425xdbx0kjl" path="res://scripts/filter_options.gd" id="8_c5twx"]
+[ext_resource type="Texture2D" uid="uid://bib6l0b2hm20s" path="res://textures/misc_icons/nearest_filter.png" id="9_3b0jk"]
+[ext_resource type="Texture2D" uid="uid://ceey8ylhu7nti" path="res://textures/misc_icons/linear_filter.png" id="10_mcmho"]
+[ext_resource type="Texture2D" uid="uid://buysreac7ckp6" path="res://textures/misc_icons/plus.png" id="11_2qtvm"]
+[ext_resource type="Texture2D" uid="uid://dmkhwwmef3xa5" path="res://textures/misc_icons/zoom.png" id="11_3v1c7"]
+[ext_resource type="Script" uid="uid://bqgudfta5hhir" path="res://scripts/closable_window.gd" id="11_thlol"]
+[ext_resource type="Texture2D" uid="uid://cyempwglp8egt" path="res://textures/misc_icons/minus.png" id="12_lmvvn"]
+[ext_resource type="FontFile" uid="uid://c36g3s2lnca3h" path="res://fonts/Roboto-Bold.ttf" id="12_ta0gc"]
+[ext_resource type="FontFile" uid="uid://dq1mb4sa03yoi" path="res://fonts/Roboto-Italic.ttf" id="13_ajpey"]
+[ext_resource type="StyleBox" uid="uid://c71orinq2b4sm" path="res://theme_overrides/shadow.tres" id="14_acw8i"]
+[ext_resource type="Script" uid="uid://d2y7ppngw5s5b" path="res://scripts/camera.gd" id="15_pw4om"]
+[ext_resource type="Script" uid="uid://deam2a6jsh2dn" path="res://scripts/welcome_window_button_manager.gd" id="15_qd6k7"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_atqe7"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jndut"]
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_5oejy"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_hkc46"]
+content_margin_left = 40.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+
+[node name="Editor" type="Control" unique_id=1048266497]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wksbx")
+script = ExtResource("2_wksbx")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1390896549]
+
+[node name="UI" type="Control" parent="UI" unique_id=1174586668]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_wksbx")
+
+[node name="ColorPicker" type="ColorPicker" parent="UI/UI" unique_id=1773223366]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -528.0
+offset_right = 290.0
+offset_bottom = 112.0
+grow_vertical = 0
+theme = ExtResource("3_qd6k7")
+edit_intensity = false
+color_mode = 1
+can_add_swatches = false
+
+[node name="MenuBar" type="Panel" parent="UI/UI" unique_id=1204833512]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 40.0
+grow_horizontal = 2
+theme = ExtResource("4_2qtvm")
+
+[node name="Container" type="HBoxContainer" parent="UI/UI/MenuBar" unique_id=594642488]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="New" type="Button" parent="UI/UI/MenuBar/Container" unique_id=454575370]
+layout_mode = 2
+text = "New"
+
+[node name="SetupDialog" type="ConfirmationDialog" parent="UI/UI/MenuBar/Container/New" unique_id=1126206372]
+oversampling_override = 1.0
+title = "Setup a new image"
+initial_position = 1
+size = Vector2i(334, 211)
+force_native = true
+ok_button_text = "Setup"
+dialog_text = "Setup a new image"
+
+[node name="Container" type="VBoxContainer" parent="UI/UI/MenuBar/Container/New/SetupDialog" unique_id=920679431]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 326.0
+offset_bottom = 158.0
+
+[node name="Width" type="SpinBox" parent="UI/UI/MenuBar/Container/New/SetupDialog/Container" unique_id=43322067]
+layout_mode = 2
+min_value = 1.0
+max_value = 2048.0
+value = 1.0
+rounded = true
+prefix = "Width"
+
+[node name="Height" type="SpinBox" parent="UI/UI/MenuBar/Container/New/SetupDialog/Container" unique_id=2025910940]
+layout_mode = 2
+min_value = 1.0
+max_value = 2048.0
+value = 1.0
+rounded = true
+prefix = "Height"
+
+[node name="Save" type="Button" parent="UI/UI/MenuBar/Container" unique_id=1522768594]
+layout_mode = 2
+text = "Save"
+script = ExtResource("5_lmvvn")
+
+[node name="FileDialog" type="FileDialog" parent="UI/UI/MenuBar/Container/Save" unique_id=1373711815]
+oversampling_override = 1.0
+title = "Save your image"
+initial_position = 1
+size = Vector2i(727, 360)
+
+[node name="Quit" type="Button" parent="UI/UI/MenuBar/Container" unique_id=594813143]
+layout_mode = 2
+text = "Quit"
+
+[node name="ToolBar" type="Panel" parent="UI/UI" unique_id=1096571151]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 64.0
+offset_right = -1056.0
+offset_bottom = 112.0
+grow_horizontal = 2
+theme = ExtResource("4_2qtvm")
+script = ExtResource("6_hcdi5")
+
+[node name="Container" type="HBoxContainer" parent="UI/UI/ToolBar" unique_id=1988036364]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Pencil" type="Button" parent="UI/UI/ToolBar/Container" unique_id=200614304]
+custom_maximum_size = Vector2(48, -1)
+layout_mode = 2
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_atqe7")
+icon = ExtResource("7_rn3w2")
+icon_alignment = 1
+
+[node name="Paintbrush" type="Button" parent="UI/UI/ToolBar/Container" unique_id=528624557]
+custom_maximum_size = Vector2(48, -1)
+layout_mode = 2
+toggle_mode = true
+button_group = SubResource("ButtonGroup_atqe7")
+icon = ExtResource("7_rn3w2")
+icon_alignment = 1
+
+[node name="Separator" type="VSeparator" parent="UI/UI/ToolBar/Container" unique_id=1872830868]
+visible = false
+layout_mode = 2
+
+[node name="Options" type="Panel" parent="UI/UI/ToolBar" unique_id=1266762989]
+layout_mode = 1
+offset_top = 64.0
+offset_right = 208.0
+offset_bottom = 144.0
+
+[node name="Label" type="Label" parent="UI/UI/ToolBar/Options" unique_id=1261195472]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 27.0
+theme_override_styles/normal = SubResource("StyleBoxEmpty_jndut")
+text = "Brush"
+
+[node name="Container" type="VBoxContainer" parent="UI/UI/ToolBar/Options" unique_id=951803361]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 32.0
+offset_right = -8.0
+offset_bottom = -13.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BrushSize" type="SpinBox" parent="UI/UI/ToolBar/Options/Container" unique_id=1119820035]
+layout_mode = 2
+min_value = 1.0
+max_value = 1024.0
+value = 1.0
+prefix = "Size:"
+suffix = "pixels"
+
+[node name="FilterOptions" type="Panel" parent="UI/UI" unique_id=2142998254]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -86.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("4_2qtvm")
+script = ExtResource("8_c5twx")
+
+[node name="Container" type="VBoxContainer" parent="UI/UI/FilterOptions" unique_id=1694775007]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Nearest" type="Button" parent="UI/UI/FilterOptions/Container" unique_id=514932189]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_5oejy")
+text = "Nearest"
+icon = ExtResource("9_3b0jk")
+
+[node name="Linear" type="Button" parent="UI/UI/FilterOptions/Container" unique_id=892901643]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_group = SubResource("ButtonGroup_5oejy")
+text = "Linear"
+icon = ExtResource("10_mcmho")
+
+[node name="CameraOptions" type="Panel" parent="UI/UI" unique_id=1058409531]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -144.0
+offset_top = -205.0
+offset_right = -16.0
+offset_bottom = -98.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = ExtResource("4_2qtvm")
+script = ExtResource("8_c5twx")
+
+[node name="Container" type="VBoxContainer" parent="UI/UI/CameraOptions" unique_id=358151201]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ZoomIn" type="Button" parent="UI/UI/CameraOptions/Container" unique_id=443868423]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Zoom In"
+icon = ExtResource("11_2qtvm")
+
+[node name="ZoomOut" type="Button" parent="UI/UI/CameraOptions/Container" unique_id=841220916]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+text = "Zoom Out"
+icon = ExtResource("12_lmvvn")
+
+[node name="ZoomLabel" type="Label" parent="UI/UI/CameraOptions/Container" unique_id=572677894]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_hkc46")
+text = "25x"
+vertical_alignment = 1
+
+[node name="Icon" type="TextureRect" parent="UI/UI/CameraOptions/Container/ZoomLabel" unique_id=395744790]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -7.5
+offset_right = 32.0
+offset_bottom = 8.5
+grow_vertical = 2
+texture = ExtResource("11_3v1c7")
+
+[node name="Welcome" type="Window" parent="." unique_id=383967574]
+oversampling_override = 1.0
+title = "Welcome to draw.gd!"
+initial_position = 1
+size = Vector2i(562, 366)
+unresizable = true
+popup_window = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("11_thlol")
+metadata/_custom_type_script = "uid://bqgudfta5hhir"
+
+[node name="Label" type="RichTextLabel" parent="Welcome" unique_id=1830242841]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/bold_font = ExtResource("12_ta0gc")
+theme_override_fonts/italics_font = ExtResource("13_ajpey")
+bbcode_enabled = true
+text = "[img=562x159]res://textures/logo.png[/img]
+
+Welcome to [b]draw.gd[/b], the open-source, cross-platform image editing software made in Godot.
+
+[b]Note:[/b]
+This app is in early development, so it's missing
+a lot of essential features."
+
+[node name="Buttons" type="HBoxContainer" parent="Welcome" unique_id=1670898254]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = -66.0
+offset_right = -17.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="OK" type="Button" parent="Welcome/Buttons" unique_id=756668408]
+layout_mode = 2
+text = "OK"
+
+[node name="Discord" type="Button" parent="Welcome/Buttons" unique_id=2145587658]
+layout_mode = 2
+text = "Discord"
+
+[node name="ButtonManager" type="Node" parent="Welcome" unique_id=652983281]
+script = ExtResource("15_qd6k7")
+
+[node name="Canvas" type="TextureRect" parent="." unique_id=738273823]
+z_index = -4
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Shadow" type="Panel" parent="Canvas" unique_id=535703268]
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = ExtResource("14_acw8i")
+
+[node name="Camera" type="Camera2D" parent="." unique_id=1718452026]
+script = ExtResource("15_pw4om")
+
+[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=168747925]
+oversampling_override = 1.0
+title = "Confirm Exit"
+initial_position = 1
+size = Vector2i(225, 120)
+ok_button_text = "Leave"
+
+[node name="Content" type="Control" parent="ConfirmationDialog" unique_id=1965432378]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -8.0
+offset_bottom = -57.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="ConfirmationDialog/Content" unique_id=1324968717]
+layout_mode = 0
+offset_right = 187.0
+offset_bottom = 55.0
+text = ":("
+
+[connection signal="pressed" from="UI/UI/MenuBar/Container/New" to="." method="_on_new_pressed"]
+[connection signal="confirmed" from="UI/UI/MenuBar/Container/New/SetupDialog" to="." method="_on_image_setup_dialog_confirmed"]
+[connection signal="pressed" from="UI/UI/MenuBar/Container/Save" to="UI/UI/MenuBar/Container/Save" method="_on_pressed"]
+[connection signal="pressed" from="UI/UI/ToolBar/Container/Pencil" to="UI/UI/ToolBar" method="_on_pencil_selected"]
+[connection signal="pressed" from="UI/UI/ToolBar/Container/Paintbrush" to="UI/UI/ToolBar" method="_on_paintbrush_selected"]
+[connection signal="value_changed" from="UI/UI/ToolBar/Options/Container/BrushSize" to="UI/UI/ToolBar" method="_on_brush_size_changed"]
+[connection signal="pressed" from="UI/UI/FilterOptions/Container/Nearest" to="UI/UI/FilterOptions" method="_on_nearest_selected"]
+[connection signal="pressed" from="UI/UI/FilterOptions/Container/Linear" to="UI/UI/FilterOptions" method="_on_linear_selected"]
+[connection signal="pressed" from="UI/UI/CameraOptions/Container/ZoomIn" to="Camera" method="_on_zoom_in_pressed"]
+[connection signal="pressed" from="UI/UI/CameraOptions/Container/ZoomOut" to="Camera" method="_on_zoom_out_pressed"]
+[connection signal="close_requested" from="Welcome" to="Welcome" method="_on_close_requested"]
+[connection signal="pressed" from="Welcome/Buttons/OK" to="Welcome/ButtonManager" method="_on_ok_pressed"]
+[connection signal="pressed" from="Welcome/Buttons/Discord" to="Welcome/ButtonManager" method="_on_discord_pressed"]

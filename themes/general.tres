@@ -1,0 +1,107 @@
+[gd_resource type="Theme" format=3 uid="uid://d35wjgj5ax877"]
+
+[ext_resource type="FontFile" uid="uid://bec8o2h73ips8" path="res://fonts/Roboto-Regular.ttf" id="1_14e08"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3v1c7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o80jf"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.25, 0.25, 0.25, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_06glt"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.19, 0.19, 0.19, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14e08"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.26, 0.2973333, 0.4, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.37049997, 0.427025, 0.57, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="Gradient" id="Gradient_o80jf"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.49074075)
+colors = PackedColorArray(0.12, 0.12, 0.12, 1, 0.35, 0.35, 0.35, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_o80jf"]
+gradient = SubResource("Gradient_o80jf")
+width = 4
+height = 4
+fill_to = Vector2(0, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_14e08"]
+texture = SubResource("GradientTexture2D_o80jf")
+texture_margin_top = 2.0
+texture_margin_bottom = 2.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2y81s"]
+content_margin_left = 16.0
+content_margin_top = 16.0
+content_margin_right = 16.0
+content_margin_bottom = 16.0
+bg_color = Color(0.14, 0.14, 0.14, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_14e08"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hkc46"]
+content_margin_left = 8.0
+content_margin_top = 8.0
+content_margin_right = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.12, 0.12, 0.12, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_2y81s"]
+gradient = SubResource("Gradient_o80jf")
+width = 4
+height = 4
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hkc46"]
+texture = SubResource("GradientTexture2D_2y81s")
+texture_margin_left = 2.0
+texture_margin_right = 2.0
+
+[resource]
+default_font = ExtResource("1_14e08")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_3v1c7")
+Button/styles/hover = SubResource("StyleBoxFlat_o80jf")
+Button/styles/normal = SubResource("StyleBoxFlat_06glt")
+Button/styles/pressed = SubResource("StyleBoxFlat_14e08")
+ColorPicker/constants/h_width = 158
+ColorPicker/constants/label_width = 10
+ColorPicker/constants/sv_height = 128
+ColorPicker/constants/sv_width = 128
+HSeparator/styles/separator = SubResource("StyleBoxTexture_14e08")
+Label/styles/normal = SubResource("StyleBoxFlat_2y81s")
+LineEdit/colors/font_color = Color(1, 1, 1, 1)
+LineEdit/styles/focus = SubResource("StyleBoxEmpty_14e08")
+LineEdit/styles/normal = SubResource("StyleBoxFlat_hkc46")
+RichTextLabel/fonts/bold_font = ExtResource("1_14e08")
+RichTextLabel/fonts/italics_font = ExtResource("1_14e08")
+RichTextLabel/styles/normal = SubResource("StyleBoxFlat_2y81s")
+VSeparator/styles/separator = SubResource("StyleBoxTexture_hkc46")
