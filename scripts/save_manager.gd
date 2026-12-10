@@ -6,4 +6,4 @@ extends Button
 
 
 func _on_pressed() -> void:
-	canvas.texture.get_image().save_png("res://imageeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee.png")
+	canvas.texture.get_image().save_png("res://MyImage.png")

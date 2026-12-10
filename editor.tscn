@@ -5,9 +5,11 @@
 [ext_resource type="Theme" uid="uid://pfe8o8shrrwd" path="res://themes/color_picker.tres" id="3_qd6k7"]
 [ext_resource type="Theme" uid="uid://dh7pct4dm7uha" path="res://themes/toolbar.tres" id="4_2qtvm"]
 [ext_resource type="Script" uid="uid://hnq4sc1prix5" path="res://scripts/save_manager.gd" id="5_lmvvn"]
+[ext_resource type="Script" uid="uid://dqq8ifm12putk" path="res://scripts/menu_bar.gd" id="5_rn3w2"]
 [ext_resource type="Script" uid="uid://bllonjnu1x88c" path="res://scripts/tool_manager.gd" id="6_hcdi5"]
 [ext_resource type="Texture2D" uid="uid://bnap2k3hom4kr" path="res://textures/tool_icons/pencil.png" id="7_rn3w2"]
 [ext_resource type="Script" uid="uid://dn425xdbx0kjl" path="res://scripts/filter_options.gd" id="8_c5twx"]
+[ext_resource type="Texture2D" uid="uid://bwafoxqmr52wh" path="res://textures/tool_icons/paintbrush.png" id="8_hcdi5"]
 [ext_resource type="Texture2D" uid="uid://bib6l0b2hm20s" path="res://textures/misc_icons/nearest_filter.png" id="9_3b0jk"]
 [ext_resource type="Texture2D" uid="uid://ceey8ylhu7nti" path="res://textures/misc_icons/linear_filter.png" id="10_mcmho"]
 [ext_resource type="Texture2D" uid="uid://buysreac7ckp6" path="res://textures/misc_icons/plus.png" id="11_2qtvm"]
@@ -32,6 +34,54 @@ content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
 
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_14e08"]
+
+[sub_resource type="Animation" id="Animation_hcdi5"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(377, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_lmvvn"]
+resource_name = "scroll"
+length = 8.0
+loop_mode = 1
+step = 1.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 8),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(377, 367), Vector2(377, -361)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hcdi5"]
+_data = {
+&"RESET": SubResource("Animation_hcdi5"),
+&"scroll": SubResource("Animation_lmvvn")
+}
+
+[sub_resource type="Gradient" id="Gradient_lmvvn"]
+offsets = PackedFloat32Array(0.65, 0.7125)
+colors = PackedColorArray(0.14117648, 0.14117648, 0.14117648, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lmvvn"]
+gradient = SubResource("Gradient_lmvvn")
+
 [node name="Editor" type="Control" unique_id=1048266497]
 layout_mode = 3
 anchors_preset = 15
@@ -53,16 +103,29 @@ grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_wksbx")
 
-[node name="ColorPicker" type="ColorPicker" parent="UI/UI" unique_id=1773223366]
+[node name="ColorPicker" type="Panel" parent="UI/UI" unique_id=11108765]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = -8.0
-offset_top = -528.0
-offset_right = 290.0
-offset_bottom = 112.0
+offset_left = 16.0
+offset_top = -512.0
+offset_right = 328.0
+offset_bottom = -16.0
 grow_vertical = 0
+theme = ExtResource("3_qd6k7")
+
+[node name="ColorPicker" type="ColorPicker" parent="UI/UI/ColorPicker" unique_id=961563505]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = -6.0
+offset_bottom = -7.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("3_qd6k7")
 edit_intensity = false
 color_mode = 1
@@ -75,6 +138,7 @@ anchor_right = 1.0
 offset_bottom = 40.0
 grow_horizontal = 2
 theme = ExtResource("4_2qtvm")
+script = ExtResource("5_rn3w2")
 
 [node name="Container" type="HBoxContainer" parent="UI/UI/MenuBar" unique_id=594642488]
 layout_mode = 1
@@ -136,13 +200,10 @@ text = "Quit"
 
 [node name="ToolBar" type="Panel" parent="UI/UI" unique_id=1096571151]
 layout_mode = 1
-anchors_preset = 10
-anchor_right = 1.0
 offset_left = 16.0
 offset_top = 64.0
-offset_right = -1056.0
+offset_right = 117.0
 offset_bottom = 112.0
-grow_horizontal = 2
 theme = ExtResource("4_2qtvm")
 script = ExtResource("6_hcdi5")
 
@@ -168,7 +229,7 @@ custom_maximum_size = Vector2(48, -1)
 layout_mode = 2
 toggle_mode = true
 button_group = SubResource("ButtonGroup_atqe7")
-icon = ExtResource("7_rn3w2")
+icon = ExtResource("8_hcdi5")
 icon_alignment = 1
 
 [node name="Separator" type="VSeparator" parent="UI/UI/ToolBar/Container" unique_id=1872830868]
@@ -310,6 +371,7 @@ oversampling_override = 1.0
 title = "Welcome to draw.gd!"
 initial_position = 1
 size = Vector2i(562, 366)
+visible = false
 unresizable = true
 popup_window = true
 minimize_disabled = true
@@ -357,6 +419,102 @@ text = "Discord"
 
 [node name="ButtonManager" type="Node" parent="Welcome" unique_id=652983281]
 script = ExtResource("15_qd6k7")
+
+[node name="About" type="Window" parent="." unique_id=918190424]
+oversampling_override = 1.0
+title = "About draw.gd"
+initial_position = 1
+size = Vector2i(562, 366)
+visible = false
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("11_thlol")
+metadata/_custom_type_script = "uid://bqgudfta5hhir"
+
+[node name="Label" type="RichTextLabel" parent="About" unique_id=34319020]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -201.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/bold_font = ExtResource("12_ta0gc")
+theme_override_fonts/italics_font = ExtResource("13_ajpey")
+bbcode_enabled = true
+text = "[img=281x80]res://textures/logo.png[/img]
+[font_size=12]                                                                                 v1.0[/font_size]
+
+Draw.gd Version 1.0
+Copyright © 2026 kodenmachou"
+
+[node name="Credits" type="RichTextLabel" parent="About" unique_id=1814277417]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -185.0
+offset_bottom = 0.00018310547
+grow_horizontal = 0
+grow_vertical = 2
+theme_override_fonts/bold_font = ExtResource("12_ta0gc")
+theme_override_fonts/italics_font = ExtResource("13_ajpey")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_14e08")
+bbcode_enabled = true
+text = "[b]Lead Programmer[/b]
+kodenmachou
+
+
+[b]Software Used[/b]
+Ibis Paint X
+Blender
+Godot Engine
+paint.NET
+Pinta
+
+[b]h productions[/b]
+Tyomabondar4
+Daniel2314cr
+Togore
+Steampunky"
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="About/Credits" unique_id=344536172]
+libraries/ = SubResource("AnimationLibrary_hcdi5")
+autoplay = &"scroll"
+speed_scale = 0.333
+
+[node name="Buttons" type="HBoxContainer" parent="About" unique_id=1626820605]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = -66.0
+offset_right = -209.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="OK" type="Button" parent="About/Buttons" unique_id=25517197]
+layout_mode = 2
+text = "OK"
+
+[node name="Discord" type="Button" parent="About/Buttons" unique_id=723977234]
+layout_mode = 2
+text = "Discord"
+
+[node name="ButtonManager" type="Node" parent="About" unique_id=2136637095]
+script = ExtResource("15_qd6k7")
+
+[node name="Background" type="TextureRect" parent="About" unique_id=820343328]
+z_index = -4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_lmvvn")
 
 [node name="Canvas" type="TextureRect" parent="." unique_id=738273823]
 z_index = -4
@@ -416,6 +574,7 @@ text = ":("
 [connection signal="pressed" from="UI/UI/MenuBar/Container/New" to="." method="_on_new_pressed"]
 [connection signal="confirmed" from="UI/UI/MenuBar/Container/New/SetupDialog" to="." method="_on_image_setup_dialog_confirmed"]
 [connection signal="pressed" from="UI/UI/MenuBar/Container/Save" to="UI/UI/MenuBar/Container/Save" method="_on_pressed"]
+[connection signal="pressed" from="UI/UI/MenuBar/Container/Quit" to="UI/UI/MenuBar" method="_on_quit_pressed"]
 [connection signal="pressed" from="UI/UI/ToolBar/Container/Pencil" to="UI/UI/ToolBar" method="_on_pencil_selected"]
 [connection signal="pressed" from="UI/UI/ToolBar/Container/Paintbrush" to="UI/UI/ToolBar" method="_on_paintbrush_selected"]
 [connection signal="value_changed" from="UI/UI/ToolBar/Options/Container/BrushSize" to="UI/UI/ToolBar" method="_on_brush_size_changed"]
@@ -426,3 +585,6 @@ text = ":("
 [connection signal="close_requested" from="Welcome" to="Welcome" method="_on_close_requested"]
 [connection signal="pressed" from="Welcome/Buttons/OK" to="Welcome/ButtonManager" method="_on_ok_pressed"]
 [connection signal="pressed" from="Welcome/Buttons/Discord" to="Welcome/ButtonManager" method="_on_discord_pressed"]
+[connection signal="close_requested" from="About" to="About" method="_on_close_requested"]
+[connection signal="pressed" from="About/Buttons/OK" to="About/ButtonManager" method="_on_ok_pressed"]
+[connection signal="pressed" from="About/Buttons/Discord" to="About/ButtonManager" method="_on_discord_pressed"]

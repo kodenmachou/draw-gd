@@ -2,17 +2,23 @@ extends Control
 
 
 @onready var tool_bar: Panel = $UI/UI/ToolBar
-@onready var color_picker: ColorPicker = $UI/UI/ColorPicker
+@onready var color_picker: ColorPicker = $UI/UI/ColorPicker/ColorPicker
 @onready var canvas: TextureRect = $Canvas
 
 var drawable_texture: DrawableTexture2D = DrawableTexture2D.new()
 
 
 func _ready() -> void:
+	OS.alert(
+			"This app is just an experiment for now.
+			The fate of this project is unknown.
+			Please do not complain about the lack of features.",
+			"Warning!"
+	)
 	create_image(Vector2i(640, 480))
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	handle_drawing()
 
 
@@ -29,7 +35,7 @@ func handle_drawing() -> void:
 			tool_bar.Tools.PENCIL:
 				brush_image = Image.create_empty(1, 1, false, Image.FORMAT_RGBA8)
 			tool_bar.Tools.PAINTBRUSH:
-				brush_image = load("res://textures/brushes/paintbrush.tres")
+				brush_image = load("res://textures/brushes/paintbrush.png")
 		
 		
 		drawable_texture.blit_rect(Rect2i(
