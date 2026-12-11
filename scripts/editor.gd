@@ -9,12 +9,12 @@ var drawable_texture: DrawableTexture2D = DrawableTexture2D.new()
 
 
 func _ready() -> void:
-	OS.alert(
-			"This app is just an experiment for now.
-			The fate of this project is unknown.
-			Please do not complain about the lack of features.",
-			"Warning!"
-	)
+	#OS.alert(
+	#		"This app is just an experiment for now.
+	#		The fate of this project is unknown.
+	#		Please do not complain about the lack of features.",
+	#		"Warning!"
+	#)
 	create_image(Vector2i(640, 480))
 
 

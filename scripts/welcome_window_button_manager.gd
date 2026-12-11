@@ -5,7 +5,7 @@ extends Node
 
 
 func _on_ok_pressed() -> void:
-	window.queue_free()
+	window.visible = false
 
 
 func _on_discord_pressed() -> void:

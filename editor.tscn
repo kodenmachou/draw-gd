@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://dtl64j4hecp0u"]
 
-[ext_resource type="Theme" uid="uid://d35wjgj5ax877" path="res://themes/general.tres" id="1_wksbx"]
 [ext_resource type="Script" uid="uid://bshf3ypguq8lr" path="res://scripts/editor.gd" id="2_wksbx"]
 [ext_resource type="Theme" uid="uid://pfe8o8shrrwd" path="res://themes/color_picker.tres" id="3_qd6k7"]
-[ext_resource type="Theme" uid="uid://dh7pct4dm7uha" path="res://themes/toolbar.tres" id="4_2qtvm"]
 [ext_resource type="Script" uid="uid://hnq4sc1prix5" path="res://scripts/save_manager.gd" id="5_lmvvn"]
 [ext_resource type="Script" uid="uid://dqq8ifm12putk" path="res://scripts/menu_bar.gd" id="5_rn3w2"]
+[ext_resource type="Texture2D" uid="uid://cn3rlljsygspq" path="res://textures/misc_icons/info.png" id="5_ta0gc"]
 [ext_resource type="Script" uid="uid://bllonjnu1x88c" path="res://scripts/tool_manager.gd" id="6_hcdi5"]
 [ext_resource type="Texture2D" uid="uid://bnap2k3hom4kr" path="res://textures/tool_icons/pencil.png" id="7_rn3w2"]
 [ext_resource type="Script" uid="uid://dn425xdbx0kjl" path="res://scripts/filter_options.gd" id="8_c5twx"]
@@ -19,8 +18,16 @@
 [ext_resource type="FontFile" uid="uid://c36g3s2lnca3h" path="res://fonts/Roboto-Bold.ttf" id="12_ta0gc"]
 [ext_resource type="FontFile" uid="uid://dq1mb4sa03yoi" path="res://fonts/Roboto-Italic.ttf" id="13_ajpey"]
 [ext_resource type="StyleBox" uid="uid://c71orinq2b4sm" path="res://theme_overrides/shadow.tres" id="14_acw8i"]
+[ext_resource type="Texture2D" uid="uid://bjo7j2xb6lfxf" path="res://textures/flags/ukraine.png" id="14_hcdi5"]
+[ext_resource type="Texture2D" uid="uid://x4skop5g5niv" path="res://textures/flags/uk.png" id="14_mcmho"]
+[ext_resource type="Script" uid="uid://ce60awymyy2xl" path="res://scripts/languages.gd" id="14_thlol"]
 [ext_resource type="Script" uid="uid://d2y7ppngw5s5b" path="res://scripts/camera.gd" id="15_pw4om"]
 [ext_resource type="Script" uid="uid://deam2a6jsh2dn" path="res://scripts/welcome_window_button_manager.gd" id="15_qd6k7"]
+[ext_resource type="Texture2D" uid="uid://utqn0tccdmil" path="res://textures/flags/spain.png" id="15_rn3w2"]
+[ext_resource type="Texture2D" uid="uid://c12ahejo74b6p" path="res://textures/flags/denmark.png" id="16_c5twx"]
+[ext_resource type="Texture2D" uid="uid://c60g7tsm1hed7" path="res://textures/flags/latvian.png" id="17_3b0jk"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lmvvn"]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_atqe7"]
 
@@ -33,6 +40,8 @@ content_margin_left = 40.0
 content_margin_top = 8.0
 content_margin_right = 8.0
 content_margin_bottom = 8.0
+
+[sub_resource type="ButtonGroup" id="ButtonGroup_thlol"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_14e08"]
 
@@ -66,7 +75,7 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0, 8),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
-"values": [Vector2(377, 367), Vector2(377, -361)]
+"values": [Vector2(377, 367), Vector2(377, -536.75)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_hcdi5"]
@@ -89,7 +98,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_wksbx")
 script = ExtResource("2_wksbx")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1390896549]
@@ -101,7 +109,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("1_wksbx")
 
 [node name="ColorPicker" type="Panel" parent="UI/UI" unique_id=11108765]
 layout_mode = 1
@@ -137,7 +144,6 @@ anchors_preset = 10
 anchor_right = 1.0
 offset_bottom = 40.0
 grow_horizontal = 2
-theme = ExtResource("4_2qtvm")
 script = ExtResource("5_rn3w2")
 
 [node name="Container" type="HBoxContainer" parent="UI/UI/MenuBar" unique_id=594642488]
@@ -150,16 +156,16 @@ grow_vertical = 2
 
 [node name="New" type="Button" parent="UI/UI/MenuBar/Container" unique_id=454575370]
 layout_mode = 2
-text = "New"
+text = "NEW"
 
 [node name="SetupDialog" type="ConfirmationDialog" parent="UI/UI/MenuBar/Container/New" unique_id=1126206372]
 oversampling_override = 1.0
-title = "Setup a new image"
+title = "SETUP_DIALOG_TITLE"
 initial_position = 1
 size = Vector2i(334, 211)
-force_native = true
-ok_button_text = "Setup"
+ok_button_text = "SETUP_SETUP"
 dialog_text = "Setup a new image"
+cancel_button_text = "SETUP_CANCEL"
 
 [node name="Container" type="VBoxContainer" parent="UI/UI/MenuBar/Container/New/SetupDialog" unique_id=920679431]
 offset_left = 8.0
@@ -173,7 +179,23 @@ min_value = 1.0
 max_value = 2048.0
 value = 1.0
 rounded = true
-prefix = "Width"
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 1
+
+[node name="Label" type="Label" parent="UI/UI/MenuBar/Container/New/SetupDialog/Container/Width" unique_id=1676557954]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lmvvn")
+text = "SETUP_WIDTH"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Height" type="SpinBox" parent="UI/UI/MenuBar/Container/New/SetupDialog/Container" unique_id=2025910940]
 layout_mode = 2
@@ -181,11 +203,27 @@ min_value = 1.0
 max_value = 2048.0
 value = 1.0
 rounded = true
-prefix = "Height"
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 1
+
+[node name="Label" type="Label" parent="UI/UI/MenuBar/Container/New/SetupDialog/Container/Height" unique_id=1050980267]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -1.0
+offset_right = -23.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_lmvvn")
+text = "SETUP_HEIGHT"
+horizontal_alignment = 2
+vertical_alignment = 1
 
 [node name="Save" type="Button" parent="UI/UI/MenuBar/Container" unique_id=1522768594]
 layout_mode = 2
-text = "Save"
+text = "SAVE"
 script = ExtResource("5_lmvvn")
 
 [node name="FileDialog" type="FileDialog" parent="UI/UI/MenuBar/Container/Save" unique_id=1373711815]
@@ -194,9 +232,13 @@ title = "Save your image"
 initial_position = 1
 size = Vector2i(727, 360)
 
+[node name="About" type="Button" parent="UI/UI/MenuBar/Container" unique_id=1302504291]
+layout_mode = 2
+icon = ExtResource("5_ta0gc")
+
 [node name="Quit" type="Button" parent="UI/UI/MenuBar/Container" unique_id=594813143]
 layout_mode = 2
-text = "Quit"
+text = "QUIT"
 
 [node name="ToolBar" type="Panel" parent="UI/UI" unique_id=1096571151]
 layout_mode = 1
@@ -204,7 +246,6 @@ offset_left = 16.0
 offset_top = 64.0
 offset_right = 117.0
 offset_bottom = 112.0
-theme = ExtResource("4_2qtvm")
 script = ExtResource("6_hcdi5")
 
 [node name="Container" type="HBoxContainer" parent="UI/UI/ToolBar" unique_id=1988036364]
@@ -249,7 +290,7 @@ offset_top = 8.0
 offset_right = 200.0
 offset_bottom = 27.0
 theme_override_styles/normal = SubResource("StyleBoxEmpty_jndut")
-text = "Brush"
+text = "BRUSH"
 
 [node name="Container" type="VBoxContainer" parent="UI/UI/ToolBar/Options" unique_id=951803361]
 layout_mode = 1
@@ -268,8 +309,9 @@ layout_mode = 2
 min_value = 1.0
 max_value = 1024.0
 value = 1.0
-prefix = "Size:"
-suffix = "pixels"
+format = "%s px"
+plural_format = ""
+format_auto_translate_mode = 1
 
 [node name="FilterOptions" type="Panel" parent="UI/UI" unique_id=2142998254]
 layout_mode = 1
@@ -284,7 +326,6 @@ offset_right = -16.0
 offset_bottom = -16.0
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("4_2qtvm")
 script = ExtResource("8_c5twx")
 
 [node name="Container" type="VBoxContainer" parent="UI/UI/FilterOptions" unique_id=1694775007]
@@ -301,7 +342,7 @@ theme_override_font_sizes/font_size = 12
 toggle_mode = true
 button_pressed = true
 button_group = SubResource("ButtonGroup_5oejy")
-text = "Nearest"
+text = "FILTER_NEAREST"
 icon = ExtResource("9_3b0jk")
 
 [node name="Linear" type="Button" parent="UI/UI/FilterOptions/Container" unique_id=892901643]
@@ -309,7 +350,7 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 toggle_mode = true
 button_group = SubResource("ButtonGroup_5oejy")
-text = "Linear"
+text = "FILTER_LINEAR"
 icon = ExtResource("10_mcmho")
 
 [node name="CameraOptions" type="Panel" parent="UI/UI" unique_id=1058409531]
@@ -325,7 +366,6 @@ offset_right = -16.0
 offset_bottom = -98.0
 grow_horizontal = 0
 grow_vertical = 0
-theme = ExtResource("4_2qtvm")
 script = ExtResource("8_c5twx")
 
 [node name="Container" type="VBoxContainer" parent="UI/UI/CameraOptions" unique_id=358151201]
@@ -339,13 +379,13 @@ grow_vertical = 2
 [node name="ZoomIn" type="Button" parent="UI/UI/CameraOptions/Container" unique_id=443868423]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Zoom In"
+text = "ZOOM_IN"
 icon = ExtResource("11_2qtvm")
 
 [node name="ZoomOut" type="Button" parent="UI/UI/CameraOptions/Container" unique_id=841220916]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
-text = "Zoom Out"
+text = "ZOOM_OUT"
 icon = ExtResource("12_lmvvn")
 
 [node name="ZoomLabel" type="Label" parent="UI/UI/CameraOptions/Container" unique_id=572677894]
@@ -366,155 +406,68 @@ offset_bottom = 8.5
 grow_vertical = 2
 texture = ExtResource("11_3v1c7")
 
-[node name="Welcome" type="Window" parent="." unique_id=383967574]
-oversampling_override = 1.0
-title = "Welcome to draw.gd!"
-initial_position = 1
-size = Vector2i(562, 366)
-visible = false
-unresizable = true
-popup_window = true
-minimize_disabled = true
-maximize_disabled = true
-script = ExtResource("11_thlol")
-metadata/_custom_type_script = "uid://bqgudfta5hhir"
-
-[node name="Label" type="RichTextLabel" parent="Welcome" unique_id=1830242841]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/bold_font = ExtResource("12_ta0gc")
-theme_override_fonts/italics_font = ExtResource("13_ajpey")
-bbcode_enabled = true
-text = "[img=562x159]res://textures/logo.png[/img]
-
-Welcome to [b]draw.gd[/b], the open-source, cross-platform image editing software made in Godot.
-
-[b]Note:[/b]
-This app is in early development, so it's missing
-a lot of essential features."
-
-[node name="Buttons" type="HBoxContainer" parent="Welcome" unique_id=1670898254]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 17.0
-offset_top = -66.0
-offset_right = -17.0
-offset_bottom = -18.0
-grow_horizontal = 2
-grow_vertical = 0
-alignment = 2
-
-[node name="OK" type="Button" parent="Welcome/Buttons" unique_id=756668408]
-layout_mode = 2
-text = "OK"
-
-[node name="Discord" type="Button" parent="Welcome/Buttons" unique_id=2145587658]
-layout_mode = 2
-text = "Discord"
-
-[node name="ButtonManager" type="Node" parent="Welcome" unique_id=652983281]
-script = ExtResource("15_qd6k7")
-
-[node name="About" type="Window" parent="." unique_id=918190424]
-oversampling_override = 1.0
-title = "About draw.gd"
-initial_position = 1
-size = Vector2i(562, 366)
-visible = false
-unresizable = true
-minimize_disabled = true
-maximize_disabled = true
-script = ExtResource("11_thlol")
-metadata/_custom_type_script = "uid://bqgudfta5hhir"
-
-[node name="Label" type="RichTextLabel" parent="About" unique_id=34319020]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_right = -201.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_fonts/bold_font = ExtResource("12_ta0gc")
-theme_override_fonts/italics_font = ExtResource("13_ajpey")
-bbcode_enabled = true
-text = "[img=281x80]res://textures/logo.png[/img]
-[font_size=12]                                                                                 v1.0[/font_size]
-
-Draw.gd Version 1.0
-Copyright © 2026 kodenmachou"
-
-[node name="Credits" type="RichTextLabel" parent="About" unique_id=1814277417]
-anchors_preset = 11
+[node name="Languages" type="Panel" parent="UI/UI" unique_id=190675604]
+layout_mode = 1
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -185.0
-offset_bottom = 0.00018310547
+offset_left = -144.0
+offset_top = 64.0
+offset_right = -16.0
+offset_bottom = 167.0
 grow_horizontal = 0
-grow_vertical = 2
-theme_override_fonts/bold_font = ExtResource("12_ta0gc")
-theme_override_fonts/italics_font = ExtResource("13_ajpey")
-theme_override_styles/normal = SubResource("StyleBoxEmpty_14e08")
-bbcode_enabled = true
-text = "[b]Lead Programmer[/b]
-kodenmachou
+script = ExtResource("14_thlol")
 
-
-[b]Software Used[/b]
-Ibis Paint X
-Blender
-Godot Engine
-paint.NET
-Pinta
-
-[b]h productions[/b]
-Tyomabondar4
-Daniel2314cr
-Togore
-Steampunky"
-horizontal_alignment = 1
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="About/Credits" unique_id=344536172]
-libraries/ = SubResource("AnimationLibrary_hcdi5")
-autoplay = &"scroll"
-speed_scale = 0.333
-
-[node name="Buttons" type="HBoxContainer" parent="About" unique_id=1626820605]
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = 17.0
-offset_top = -66.0
-offset_right = -209.0
-offset_bottom = -18.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="OK" type="Button" parent="About/Buttons" unique_id=25517197]
-layout_mode = 2
-text = "OK"
-
-[node name="Discord" type="Button" parent="About/Buttons" unique_id=723977234]
-layout_mode = 2
-text = "Discord"
-
-[node name="ButtonManager" type="Node" parent="About" unique_id=2136637095]
-script = ExtResource("15_qd6k7")
-
-[node name="Background" type="TextureRect" parent="About" unique_id=820343328]
-z_index = -4
+[node name="Container" type="VBoxContainer" parent="UI/UI/Languages" unique_id=1072341925]
+layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = SubResource("GradientTexture2D_lmvvn")
+
+[node name="English" type="Button" parent="UI/UI/Languages/Container" unique_id=280259445]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("ButtonGroup_thlol")
+text = "English"
+icon = ExtResource("14_mcmho")
+
+[node name="Ukrainian" type="Button" parent="UI/UI/Languages/Container" unique_id=346367272]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_group = SubResource("ButtonGroup_thlol")
+text = "Ukrainian"
+icon = ExtResource("14_hcdi5")
+
+[node name="Spanish" type="Button" parent="UI/UI/Languages/Container" unique_id=1194641251]
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_group = SubResource("ButtonGroup_thlol")
+text = "Spanish"
+icon = ExtResource("15_rn3w2")
+
+[node name="Danish" type="Button" parent="UI/UI/Languages/Container" unique_id=1206277956]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_group = SubResource("ButtonGroup_thlol")
+text = "Danish [WIP]"
+icon = ExtResource("16_c5twx")
+
+[node name="Latvian" type="Button" parent="UI/UI/Languages/Container" unique_id=1384322845]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 12
+toggle_mode = true
+button_group = SubResource("ButtonGroup_thlol")
+text = "Latvian [WIP]"
+icon = ExtResource("17_3b0jk")
 
 [node name="Canvas" type="TextureRect" parent="." unique_id=738273823]
 z_index = -4
@@ -546,34 +499,159 @@ theme_override_styles/panel = ExtResource("14_acw8i")
 [node name="Camera" type="Camera2D" parent="." unique_id=1718452026]
 script = ExtResource("15_pw4om")
 
-[node name="ConfirmationDialog" type="ConfirmationDialog" parent="." unique_id=168747925]
-oversampling_override = 1.0
-title = "Confirm Exit"
-initial_position = 1
-size = Vector2i(225, 120)
-ok_button_text = "Leave"
+[node name="Windows" type="Node" parent="." unique_id=1813333198]
 
-[node name="Content" type="Control" parent="ConfirmationDialog" unique_id=1965432378]
-layout_mode = 3
+[node name="Welcome" type="Window" parent="Windows" unique_id=383967574]
+oversampling_override = 1.0
+title = "Welcome to draw.gd!"
+initial_position = 1
+size = Vector2i(562, 366)
+unresizable = true
+popup_window = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("11_thlol")
+metadata/_custom_type_script = "uid://bqgudfta5hhir"
+
+[node name="Label" type="RichTextLabel" parent="Windows/Welcome" unique_id=1830242841]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = -8.0
-offset_bottom = -57.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_fonts/bold_font = ExtResource("12_ta0gc")
+theme_override_fonts/italics_font = ExtResource("13_ajpey")
+bbcode_enabled = true
+text = "[img=562x159]res://textures/logo.png[/img]
 
-[node name="Label" type="Label" parent="ConfirmationDialog/Content" unique_id=1324968717]
-layout_mode = 0
-offset_right = 187.0
-offset_bottom = 55.0
-text = ":("
+Welcome to [b]draw.gd[/b], the open-source image editing software made in Godot.
+
+[b]Note:[/b]
+This app is in early development, so it's missing
+a lot of essential features."
+
+[node name="Buttons" type="HBoxContainer" parent="Windows/Welcome" unique_id=1670898254]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = -66.0
+offset_right = -17.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 2
+
+[node name="OK" type="Button" parent="Windows/Welcome/Buttons" unique_id=756668408]
+layout_mode = 2
+text = "OK"
+
+[node name="Discord" type="Button" parent="Windows/Welcome/Buttons" unique_id=2145587658]
+layout_mode = 2
+text = "Discord"
+
+[node name="ButtonManager" type="Node" parent="Windows/Welcome" unique_id=652983281]
+script = ExtResource("15_qd6k7")
+
+[node name="About" type="Window" parent="Windows" unique_id=918190424]
+oversampling_override = 1.0
+title = "About draw.gd"
+initial_position = 1
+size = Vector2i(562, 366)
+visible = false
+unresizable = true
+minimize_disabled = true
+maximize_disabled = true
+script = ExtResource("11_thlol")
+metadata/_custom_type_script = "uid://bqgudfta5hhir"
+
+[node name="Label" type="RichTextLabel" parent="Windows/About" unique_id=34319020]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -201.0
+offset_bottom = -79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/bold_font = ExtResource("12_ta0gc")
+theme_override_fonts/italics_font = ExtResource("13_ajpey")
+bbcode_enabled = true
+text = "[img=281x80]res://textures/logo.png[/img]
+[font_size=12]                                                                                 v1.0[/font_size]
+
+Draw.gd version 1.0
+Copyright © 2026 kodenmachou"
+
+[node name="Credits" type="RichTextLabel" parent="Windows/About" unique_id=1814277417]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -185.0
+offset_bottom = 361.0
+grow_horizontal = 0
+grow_vertical = 2
+translation_context = &"PROGRAMMING"
+theme_override_fonts/bold_font = ExtResource("12_ta0gc")
+theme_override_fonts/italics_font = ExtResource("13_ajpey")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_14e08")
+bbcode_enabled = true
+text = "CREDITS"
+scroll_active = false
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Windows/About/Credits" unique_id=344536172]
+libraries/ = SubResource("AnimationLibrary_hcdi5")
+autoplay = &"scroll"
+speed_scale = 0.333
+
+[node name="Buttons" type="HBoxContainer" parent="Windows/About" unique_id=1626820605]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 17.0
+offset_top = -66.0
+offset_right = -209.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="OK" type="Button" parent="Windows/About/Buttons" unique_id=25517197]
+layout_mode = 2
+text = "OK"
+
+[node name="Discord" type="Button" parent="Windows/About/Buttons" unique_id=723977234]
+layout_mode = 2
+text = "Discord"
+
+[node name="ButtonManager" type="Node" parent="Windows/About" unique_id=2136637095]
+script = ExtResource("15_qd6k7")
+
+[node name="Background" type="TextureRect" parent="Windows/About" unique_id=820343328]
+z_index = -4
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_lmvvn")
+
+[node name="QuitDialog" type="ConfirmationDialog" parent="Windows" unique_id=168747925]
+oversampling_override = 1.0
+title = "CONFIRM_EXIT"
+initial_position = 1
+size = Vector2i(289, 120)
+ok_button_text = "QUIT_LEAVE"
+dialog_text = ":("
+cancel_button_text = "QUIT_CANCEL"
 
 [connection signal="pressed" from="UI/UI/MenuBar/Container/New" to="." method="_on_new_pressed"]
 [connection signal="confirmed" from="UI/UI/MenuBar/Container/New/SetupDialog" to="." method="_on_image_setup_dialog_confirmed"]
 [connection signal="pressed" from="UI/UI/MenuBar/Container/Save" to="UI/UI/MenuBar/Container/Save" method="_on_pressed"]
+[connection signal="pressed" from="UI/UI/MenuBar/Container/About" to="UI/UI/MenuBar" method="_on_about_pressed"]
 [connection signal="pressed" from="UI/UI/MenuBar/Container/Quit" to="UI/UI/MenuBar" method="_on_quit_pressed"]
 [connection signal="pressed" from="UI/UI/ToolBar/Container/Pencil" to="UI/UI/ToolBar" method="_on_pencil_selected"]
 [connection signal="pressed" from="UI/UI/ToolBar/Container/Paintbrush" to="UI/UI/ToolBar" method="_on_paintbrush_selected"]
@@ -582,9 +660,14 @@ text = ":("
 [connection signal="pressed" from="UI/UI/FilterOptions/Container/Linear" to="UI/UI/FilterOptions" method="_on_linear_selected"]
 [connection signal="pressed" from="UI/UI/CameraOptions/Container/ZoomIn" to="Camera" method="_on_zoom_in_pressed"]
 [connection signal="pressed" from="UI/UI/CameraOptions/Container/ZoomOut" to="Camera" method="_on_zoom_out_pressed"]
-[connection signal="close_requested" from="Welcome" to="Welcome" method="_on_close_requested"]
-[connection signal="pressed" from="Welcome/Buttons/OK" to="Welcome/ButtonManager" method="_on_ok_pressed"]
-[connection signal="pressed" from="Welcome/Buttons/Discord" to="Welcome/ButtonManager" method="_on_discord_pressed"]
-[connection signal="close_requested" from="About" to="About" method="_on_close_requested"]
-[connection signal="pressed" from="About/Buttons/OK" to="About/ButtonManager" method="_on_ok_pressed"]
-[connection signal="pressed" from="About/Buttons/Discord" to="About/ButtonManager" method="_on_discord_pressed"]
+[connection signal="pressed" from="UI/UI/Languages/Container/English" to="UI/UI/Languages" method="_on_english_pressed"]
+[connection signal="pressed" from="UI/UI/Languages/Container/Ukrainian" to="UI/UI/Languages" method="_on_ukrainian_pressed"]
+[connection signal="pressed" from="UI/UI/Languages/Container/Spanish" to="UI/UI/Languages" method="_on_spanish_pressed"]
+[connection signal="pressed" from="UI/UI/Languages/Container/Danish" to="UI/UI/Languages" method="_on_danish_pressed"]
+[connection signal="pressed" from="UI/UI/Languages/Container/Latvian" to="UI/UI/Languages" method="_on_latvian_pressed"]
+[connection signal="close_requested" from="Windows/Welcome" to="Windows/Welcome" method="_on_close_requested"]
+[connection signal="pressed" from="Windows/Welcome/Buttons/OK" to="Windows/Welcome/ButtonManager" method="_on_ok_pressed"]
+[connection signal="pressed" from="Windows/Welcome/Buttons/Discord" to="Windows/Welcome/ButtonManager" method="_on_discord_pressed"]
+[connection signal="close_requested" from="Windows/About" to="Windows/About" method="_on_close_requested"]
+[connection signal="pressed" from="Windows/About/Buttons/OK" to="Windows/About/ButtonManager" method="_on_ok_pressed"]
+[connection signal="pressed" from="Windows/About/Buttons/Discord" to="Windows/About/ButtonManager" method="_on_discord_pressed"]

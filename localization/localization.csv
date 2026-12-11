@@ -1,0 +1,103 @@
+keys,en,es,dk,uk,lv
+NEW,New,Nuevo,Ny,Нове Зображення,Jauns
+SAVE,Save,Guardar,Spare,Зберегти,Saglabāt
+QUIT,Quit,Salir,Forlade,Вийти,Iziet
+BRUSH,Brush,Pincel,Blyant,Пензель,Ota
+SPINBOX_SIZE,Size,Tamaño,Størrelse,Розмір,Izmērs
+FILTER_NEAREST,Nearest,Nearest,Nærmest,Найближчий,Vistuvāk
+FILTER_LINEAR,Linear,Linear,Lineær,Лінійний,Lineārs
+ZOOM_IN,Zoom In,Acercar,Zoom ind,Зблизитися,Paskaties tuvāk
+ZOOM_OUT,Zoom Out,Alejar,Zoom ud,Відблизитися,Paskaties tālāk
+QUIT_LEAVE,Leave,Salir,Udgang,Так,Aiziet
+QUIT_CANCEL,Cancel,Cancelar,Ophæve,Ні,Atcelt
+CONFIRM_EXIT,Are you sure you want to quit?,¿Estás seguro de que quieres salir?,Skal du udgang?,Ви справді хочете вийти?,Vai jums ir jāpamet
+SETUP_DIALOG_TITLE,Create a new image,Crear una nueva imagen,Opret det nye billede,Створити нове зображення,Izveidojiet jaunu attēlu
+SETUP_WIDTH,Width,Anchura,Bredde,Ширина,Platums
+SETUP_HEIGHT,Height,Altura,Højde,Висота,Augstums
+SETUP_SETUP,Setup,Crear,Skabe,Створити,Izveidot
+SETUP_CANCEL,Cancel,Cancelar,ophæve,Скасувати,Atcelt izveidot
+[DEPRECATED],Ukrainian Translation,Traducción al ucraniano,Ukraine oversættelse,Переклад Українською,Tulkojums Ukraiņu valodā
+[DEPRECATED],Spanish Translation,Traducción al español,Spanien oversættelse,Переклад Іспаньською,Tulkojums Spāņu valodā
+[DEPRECATED],Danish Translation,Traducción al danés,Dansk oversættelse,Переклад Данською,Tulkojums Dāņu valodā
+[DEPRECATED],Software used to make this project,Software utilizado para crear este proyecto,Software brugt til at lave dette projekt,"Програмне забезпечення, яке було використано в розробці",Programmatūra izmantots projektā
+[DEPRECATED],Programming,Programación,Progammering,Програмування,Progammēšana
+VERSION,Version,Versión,Version,Версія,Versija
+ABOUT,About,Acerca de,Om,Про,Par
+WELCOME_TO,Welcome to draw.gd,Bienvenido a draw.gd,Velkoms til draw.gd,Вітаємо в draw.gd,Laipni lūdzam draw.gd
+CREDITS,"[b]h productions[/b]
+
+kodenmachou (programming, Ukrainian translation)
+
+Tyomabondar4 (Ukrainian translation)
+
+Daniel2314cr (Spanish translation)
+
+Tom Foolery (Danish + Latvian translation)
+
+
+[b]Software Used in Development[/b]
+
+Ibis Paint X
+
+Blender
+
+Godot Engine
+
+Pinta","[b]h productions[/b]
+
+kodenmachou (Programación, Traducción al ucraniano)
+
+Tyomabondar4 (Traducción al ucraniano)
+
+Daniel2314cr (Traducción al español)
+
+Tom Foolery (Traducción al danés + Traducción al letón)
+
+
+[b]Software utilizado para crear este proyecto[/b]
+
+Ibis Paint X
+
+Blender
+
+Godot Engine
+
+Pinta","[b]h productions[/b]
+
+kodenmachou (Progammering, Ukraine oversættelse)
+
+Tyomabondar4 (Ukraine oversættelse)
+
+Daniel2314cr (Spanien oversættelse)
+
+Tom Foolery (Dansk oversættelse + Latvian translation)
+
+
+[b]Software brugt til at lave dette projekt[/b]
+
+Ibis Paint X
+
+Blender
+
+Godot Engine
+
+Pinta","[b]h productions[/b]
+
+kodenmachou (Програмування, Переклад Українською)
+
+Tyomabondar4 (Переклад Іспаньською)
+
+Daniel2314cr (Переклад Іспаньською)
+
+Tom Foolery (Переклад Данською та Латиською)
+
+
+[b]Програмне забезпечення, яке було використано в розробці[/b]
+
+Ibis Paint X
+
+Blender
+
+Godot Engine
+
+Pinta",
