@@ -6,10 +6,10 @@ uid="uid://stlkf13ugktf"
 
 [deps]
 
-files=["res://localization/localization.en.translation", "res://localization/localization.es.translation", "res://localization/localization.dk.translation", "res://localization/localization.uk.translation", "res://localization/localization.lv.translation"]
+files=["res://localization/localization.en.translation", "res://localization/localization.es.translation", "res://localization/localization.da.translation", "res://localization/localization.uk.translation", "res://localization/localization.lv.translation"]
 
 source_file="res://localization/localization.csv"
-dest_files=["res://localization/localization.en.translation", "res://localization/localization.es.translation", "res://localization/localization.dk.translation", "res://localization/localization.uk.translation", "res://localization/localization.lv.translation"]
+dest_files=["res://localization/localization.en.translation", "res://localization/localization.es.translation", "res://localization/localization.da.translation", "res://localization/localization.uk.translation", "res://localization/localization.lv.translation"]
 
 [params]
 

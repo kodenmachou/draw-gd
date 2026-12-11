@@ -14,7 +14,7 @@ func _on_spanish_pressed() -> void:
 
 
 func _on_danish_pressed() -> void:
-	TranslationServer.set_locale("dk")
+	TranslationServer.set_locale("da")
 
 
 func _on_latvian_pressed() -> void:

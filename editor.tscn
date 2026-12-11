@@ -381,12 +381,14 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "ZOOM_IN"
 icon = ExtResource("11_2qtvm")
+clip_text = true
 
 [node name="ZoomOut" type="Button" parent="UI/UI/CameraOptions/Container" unique_id=841220916]
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 text = "ZOOM_OUT"
 icon = ExtResource("12_lmvvn")
+clip_text = true
 
 [node name="ZoomLabel" type="Label" parent="UI/UI/CameraOptions/Container" unique_id=572677894]
 layout_mode = 2
@@ -414,7 +416,7 @@ anchor_right = 1.0
 offset_left = -144.0
 offset_top = 64.0
 offset_right = -16.0
-offset_bottom = 167.0
+offset_bottom = 239.0
 grow_horizontal = 0
 script = ExtResource("14_thlol")
 
@@ -452,7 +454,6 @@ text = "Spanish"
 icon = ExtResource("15_rn3w2")
 
 [node name="Danish" type="Button" parent="UI/UI/Languages/Container" unique_id=1206277956]
-visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 toggle_mode = true
@@ -461,7 +462,6 @@ text = "Danish [WIP]"
 icon = ExtResource("16_c5twx")
 
 [node name="Latvian" type="Button" parent="UI/UI/Languages/Container" unique_id=1384322845]
-visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 12
 toggle_mode = true

@@ -44,7 +44,7 @@ theme/custom="uid://d35wjgj5ax877"
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://localization/localization.en.translation", "res://localization/localization.es.translation", "res://localization/localization.uk.translation")
+locale/translations=PackedStringArray("res://localization/localization.en.translation", "res://localization/localization.es.translation", "res://localization/localization.uk.translation", "res://localization/localization.lv.translation", "res://localization/localization.da.translation")
 
 [physics]
 
