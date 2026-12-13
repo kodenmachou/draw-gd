@@ -56,3 +56,21 @@ func _on_image_setup_dialog_confirmed() -> void:
 	var height_spinbox: SpinBox = $UI/UI/MenuBar/Container/New/SetupDialog/Container/Height
 	
 	create_image(Vector2i(int(width_spinbox.value), int(height_spinbox.value)))
+
+
+func _on_copy_pressed() -> void:
+	print(canvas.texture.resource_scene_unique_id)
+	DisplayServer.clipboard_set(canvas.texture.resource_scene_unique_id)
+
+
+func _on_paste_pressed() -> void:
+	var image_in_clipboard: Image = DisplayServer.clipboard_get_image()
+	
+	if image_in_clipboard:
+		drawable_texture.blit_rect(Rect2i(
+				int(get_global_mouse_position().x - canvas.global_position.x) - tool_bar.brush_size / 2,
+				int(get_global_mouse_position().y - canvas.global_position.y) - tool_bar.brush_size / 2,
+				image_in_clipboard.get_size().x,
+				image_in_clipboard.get_size().y
+		), ImageTexture.create_from_image(image_in_clipboard))
+		

@@ -4,7 +4,6 @@
 [ext_resource type="Theme" uid="uid://pfe8o8shrrwd" path="res://themes/color_picker.tres" id="3_qd6k7"]
 [ext_resource type="Script" uid="uid://hnq4sc1prix5" path="res://scripts/save_manager.gd" id="5_lmvvn"]
 [ext_resource type="Script" uid="uid://dqq8ifm12putk" path="res://scripts/menu_bar.gd" id="5_rn3w2"]
-[ext_resource type="Texture2D" uid="uid://cn3rlljsygspq" path="res://textures/misc_icons/info.png" id="5_ta0gc"]
 [ext_resource type="Script" uid="uid://bllonjnu1x88c" path="res://scripts/tool_manager.gd" id="6_hcdi5"]
 [ext_resource type="Texture2D" uid="uid://bnap2k3hom4kr" path="res://textures/tool_icons/pencil.png" id="7_rn3w2"]
 [ext_resource type="Script" uid="uid://dn425xdbx0kjl" path="res://scripts/filter_options.gd" id="8_c5twx"]
@@ -28,6 +27,24 @@
 [ext_resource type="Texture2D" uid="uid://c60g7tsm1hed7" path="res://textures/flags/latvian.png" id="17_3b0jk"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_lmvvn"]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ta0gc"]
+device = -1
+ctrl_pressed = true
+keycode = 67
+unicode = 99
+
+[sub_resource type="Shortcut" id="Shortcut_ta0gc"]
+events = [SubResource("InputEventKey_ta0gc")]
+
+[sub_resource type="InputEventKey" id="InputEventKey_ajpey"]
+device = -1
+ctrl_pressed = true
+keycode = 86
+unicode = 118
+
+[sub_resource type="Shortcut" id="Shortcut_acw8i"]
+events = [SubResource("InputEventKey_ajpey")]
 
 [sub_resource type="ButtonGroup" id="ButtonGroup_atqe7"]
 
@@ -232,9 +249,26 @@ title = "Save your image"
 initial_position = 1
 size = Vector2i(727, 360)
 
+[node name="Separator" type="VSeparator" parent="UI/UI/MenuBar/Container" unique_id=1752798540]
+layout_mode = 2
+
+[node name="Copy" type="Button" parent="UI/UI/MenuBar/Container" unique_id=2053825555]
+layout_mode = 2
+disabled = true
+shortcut = SubResource("Shortcut_ta0gc")
+text = "Copy"
+
+[node name="Paste" type="Button" parent="UI/UI/MenuBar/Container" unique_id=1465533774]
+layout_mode = 2
+shortcut = SubResource("Shortcut_acw8i")
+text = "Paste"
+
+[node name="Separator2" type="VSeparator" parent="UI/UI/MenuBar/Container" unique_id=104203754]
+layout_mode = 2
+
 [node name="About" type="Button" parent="UI/UI/MenuBar/Container" unique_id=1302504291]
 layout_mode = 2
-icon = ExtResource("5_ta0gc")
+text = "About"
 
 [node name="Quit" type="Button" parent="UI/UI/MenuBar/Container" unique_id=594813143]
 layout_mode = 2
@@ -409,6 +443,7 @@ grow_vertical = 2
 texture = ExtResource("11_3v1c7")
 
 [node name="Languages" type="Panel" parent="UI/UI" unique_id=190675604]
+visible = false
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -506,6 +541,7 @@ oversampling_override = 1.0
 title = "Welcome to draw.gd!"
 initial_position = 1
 size = Vector2i(562, 366)
+visible = false
 unresizable = true
 popup_window = true
 minimize_disabled = true
@@ -651,6 +687,8 @@ cancel_button_text = "QUIT_CANCEL"
 [connection signal="pressed" from="UI/UI/MenuBar/Container/New" to="." method="_on_new_pressed"]
 [connection signal="confirmed" from="UI/UI/MenuBar/Container/New/SetupDialog" to="." method="_on_image_setup_dialog_confirmed"]
 [connection signal="pressed" from="UI/UI/MenuBar/Container/Save" to="UI/UI/MenuBar/Container/Save" method="_on_pressed"]
+[connection signal="pressed" from="UI/UI/MenuBar/Container/Copy" to="." method="_on_copy_pressed"]
+[connection signal="pressed" from="UI/UI/MenuBar/Container/Paste" to="." method="_on_paste_pressed"]
 [connection signal="pressed" from="UI/UI/MenuBar/Container/About" to="UI/UI/MenuBar" method="_on_about_pressed"]
 [connection signal="pressed" from="UI/UI/MenuBar/Container/Quit" to="UI/UI/MenuBar" method="_on_quit_pressed"]
 [connection signal="pressed" from="UI/UI/ToolBar/Container/Pencil" to="UI/UI/ToolBar" method="_on_pencil_selected"]

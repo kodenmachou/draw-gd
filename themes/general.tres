@@ -2,6 +2,17 @@
 
 [ext_resource type="FontFile" uid="uid://bec8o2h73ips8" path="res://fonts/Roboto-Regular.ttf" id="1_14e08"]
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ta0gc"]
+content_margin_left = 16.0
+content_margin_top = 8.0
+content_margin_right = 16.0
+content_margin_bottom = 8.0
+bg_color = Color(0.17, 0.17, 0.17, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3v1c7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_o80jf"]
@@ -21,6 +32,10 @@ content_margin_top = 8.0
 content_margin_right = 16.0
 content_margin_bottom = 8.0
 bg_color = Color(0.19, 0.19, 0.19, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14e08"]
 content_margin_left = 16.0
@@ -93,6 +108,7 @@ texture_margin_right = 2.0
 default_font = ExtResource("1_14e08")
 Button/colors/font_color = Color(1, 1, 1, 1)
 Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/styles/disabled = SubResource("StyleBoxFlat_ta0gc")
 Button/styles/focus = SubResource("StyleBoxEmpty_3v1c7")
 Button/styles/hover = SubResource("StyleBoxFlat_o80jf")
 Button/styles/normal = SubResource("StyleBoxFlat_06glt")
