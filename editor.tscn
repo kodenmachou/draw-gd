@@ -541,7 +541,6 @@ oversampling_override = 1.0
 title = "Welcome to draw.gd!"
 initial_position = 1
 size = Vector2i(562, 366)
-visible = false
 unresizable = true
 popup_window = true
 minimize_disabled = true
@@ -614,9 +613,9 @@ theme_override_fonts/bold_font = ExtResource("12_ta0gc")
 theme_override_fonts/italics_font = ExtResource("13_ajpey")
 bbcode_enabled = true
 text = "[img=281x80]res://textures/logo.png[/img]
-[font_size=12]                                                                                 v1.0[/font_size]
+[font_size=12]                                                                                 v1.0.1[/font_size]
 
-Draw.gd version 1.0
+Draw.gd version 1.0.1
 Copyright © 2026 kodenmachou"
 
 [node name="Credits" type="RichTextLabel" parent="Windows/About" unique_id=1814277417]
